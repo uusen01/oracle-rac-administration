@@ -1,0 +1,16 @@
+-- ./rac_resource_summary.sh   (fictional / sanitized)
+
+=================== RESOURCE STATE SUMMARY ==========================
+  ONLINE         24
+  OFFLINE         1
+  INTERMEDIATE    0
+  UNKNOWN         0
+
+=================== ANYTHING NOT ONLINE =============================
+ora.FRA.dg          ONLINE  OFFLINE      racnode2     STABLE
+
+-- Read: 24 resources ONLINE, but the +FRA diskgroup is OFFLINE on racnode2
+-- (it is still ONLINE on racnode1, so the DB is up, but FRA is not mounted on
+-- node 2). This is the fast triage: the summary flags the one thing to fix.
+-- Next: 'crsctl status resource ora.FRA.dg -t', check the ASM alert log on
+-- racnode2, and mount it -- see ASM Diskgroup Troubleshooting.md.

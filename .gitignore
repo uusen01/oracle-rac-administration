@@ -1,0 +1,17 @@
+# Logs and trace
+*.log
+*.trc
+*.out
+*.lst
+spool/
+trace/
+
+# Grid / cluster diag collections
+*.zip
+diagcollection/
+
+# Never commit credentials or environment specifics
+*.cred
+wallet/
+*secret*
+*.ora.local

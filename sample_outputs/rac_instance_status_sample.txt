@@ -1,0 +1,13 @@
+-- sqlplus / as sysdba @rac_instance_status.sql   (fictional / sanitized)
+
+==================== RAC INSTANCES (GV$INSTANCE) ====================
+
+INST_ID INSTANCE_NAME    HOST_NAME          STATUS       STARTUP_TIME        UPTIME_DAYS
+------- ---------------- ------------------ ------------ ------------------- -----------
+      1 ORCL_RAC1        racnode1           OPEN         2026-06-02 03:14          16.5
+      2 ORCL_RAC2        racnode2           OPEN         2026-06-02 03:15          16.5
+
+-- Read: both instances OPEN, on their expected nodes, with the same ~16.5-day
+-- uptime -- meaning no unplanned restart on either node. If ORCL_RAC2 instead
+-- showed a startup_time of "20 minutes ago" while node 1 showed 16 days, that
+-- gap is the signature of an instance crash or node eviction to investigate.

@@ -1,0 +1,19 @@
+-- sqlplus / as sysdba @rac_interconnect_check.sql   (fictional / sanitized)
+
+============== INTERCONNECT IN USE (GV$CLUSTER_INTERCONNECTS) =======
+INST_ID NAME           IP_ADDRESS         IS_PUBLIC
+------- -------------- ------------------ ---------
+      1 priv-net0      priv-net-addr-1    NO
+      2 priv-net0      priv-net-addr-2    NO
+
+============== CACHE FUSION BLOCK TRANSFER LATENCY =================
+INST_ID METRIC                                   AVG_MS
+------- ---------------------------------------- ------
+      1 avg gc cr block receive time (ms)          0.42
+      2 avg gc cr block receive time (ms)          0.39
+
+-- Read: both instances use the PRIVATE interconnect (is_public = NO) -- correct.
+-- Average global-cache block receive times are sub-millisecond (0.4 ms), which is
+-- healthy Cache Fusion performance. If is_public showed YES, the cluster would be
+-- using the public network (a serious misconfig); receive times climbing into
+-- many milliseconds would warn of interconnect congestion before instability.

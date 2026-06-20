@@ -1,0 +1,24 @@
+-- ./rac_database_status.sh ORCL_RAC   (fictional / sanitized)
+
+=================== DATABASE CONFIG (srvctl config) =================
+Database unique name: ORCL_RAC
+Database name: ORCL_RAC
+Oracle home: /u01/app/oracle/product/19.0.0/dbhome_1
+Spfile: +DATA/ORCL_RAC/PARAMETERFILE/spfile.ora
+Password file: +DATA/ORCL_RAC/PASSWORD/pwdorcl_rac.ora
+Start options: open
+Stop options: immediate
+Database role: PRIMARY
+Management policy: AUTOMATIC
+Database instances: ORCL_RAC1,ORCL_RAC2
+Configured nodes: racnode1,racnode2
+
+=================== DATABASE STATUS (srvctl status) =================
+Instance ORCL_RAC1 is running on node racnode1
+Instance ORCL_RAC2 is running on node racnode2
+
+-- Read: the database is registered with two instances (ORCL_RAC1 on racnode1,
+-- ORCL_RAC2 on racnode2), AUTOMATIC management (CRS starts it on boot), spfile
+-- and password file in +DATA. Both instances running on their nodes = healthy.
+-- An "instance is not running" line here is the headline for a node/instance
+-- incident -- pivot to rac_cluster_status.sh and the alert log.

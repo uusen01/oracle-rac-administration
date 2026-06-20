@@ -1,0 +1,14 @@
+-- sqlplus / as sysdba @rac_blocking_sessions.sql   (fictional / sanitized)
+
+============== BLOCKER -> WAITER CHAINS (CLUSTER-WIDE) =============
+WAITER     W_USER       BLOCKER    B_USER       EVENT                          SECS
+---------- ------------ ---------- ------------ ------------------------------ ------
+2:418      APP_USER     1:330      BATCH_USER   enq: TX - row lock contention    742
+2:512      APP_USER     1:330      BATCH_USER   enq: TX - row lock contention    515
+
+-- Read: TWO sessions on instance 2 (APP_USER) are blocked by ONE session on
+-- instance 1 (BATCH_USER, sid 330) for 12+ minutes -- a cross-instance blocking
+-- chain a single-instance query would miss entirely. Session 1:330 is the root
+-- blocker (an uncommitted batch). Confirm with the owner, then commit/kill it to
+-- clear both waiters. The waits being plain TX (not gc) confirms it's a locking
+-- issue, not an interconnect one.

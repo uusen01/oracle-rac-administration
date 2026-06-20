@@ -1,0 +1,21 @@
+-- sqlplus / as sysdba @rac_sessions_by_instance.sql   (fictional / sanitized)
+
+============== SESSIONS BY INSTANCE (GV$SESSION) ===================
+INST_ID   TOTAL   ACTIVE  INACTIVE
+------- -------- -------- --------
+      1      214       38      176
+      2      198       31      167
+
+============== SESSIONS BY SERVICE x INSTANCE ======================
+INST_ID SERVICE_NAME           TOTAL
+------- ---------------------- ------
+      1 APP_SERVICE              206
+      2 RPT_SERVICE              190
+      1 RPT_SERVICE                8
+      2 APP_SERVICE               12
+
+-- Read: sessions are well balanced (214 vs 198), and each service sits mostly on
+-- its preferred instance (APP_SERVICE on inst 1, RPT_SERVICE on inst 2) with a
+-- small spillover -- exactly the expected pattern. A heavy skew (e.g., 400 on one
+-- node, 10 on the other) would point at a service not running where expected or a
+-- pool pinned to one node.

@@ -1,0 +1,15 @@
+-- ./rac_service_relocation.sh ORCL_RAC APP_SERVICE ORCL_RAC1 ORCL_RAC2  (fictional)
+
+=== BEFORE ===
+Service APP_SERVICE is running on instance(s) ORCL_RAC1
+
+=== RELOCATING APP_SERVICE : ORCL_RAC1 -> ORCL_RAC2 ===
+(relocate issued; connections drained and re-established on target)
+
+=== AFTER ===
+Service APP_SERVICE is running on instance(s) ORCL_RAC2
+
+-- Read: APP_SERVICE moved cleanly from ORCL_RAC1 to ORCL_RAC2. With FAN/FCF-aware
+-- clients (FCF, UCP, or TAF) the relocation is transparent -- existing work
+-- drains and new connections land on the target. Use this to take racnode1 out
+-- for maintenance without an application outage, then relocate back afterward.

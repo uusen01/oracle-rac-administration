@@ -1,0 +1,19 @@
+-- sqlplus / as sysasm @rac_asm_diskgroup_check.sql   (fictional / sanitized)
+
+==================== ASM DISKGROUP USAGE ===========================
+NAME         STATE      TYPE     TOTAL_GB   FREE_GB  PCT_USED  REQ_MIR_FREE_GB  USABLE_GB
+------------ ---------- -------- --------- --------- --------- ---------------- ----------
+DATA         MOUNTED    NORMAL     4096.0    1228.8      70.0            512.0      358.4
+FRA          MOUNTED    EXTERN     2048.0    1474.6      28.0              0.0     1474.6
+
+==================== REBALANCE OPERATIONS (if any) =================
+(no rows selected)
+
+==================== DISK HEALTH (failed/offline) ==================
+(no rows selected)
+
+-- Read: +DATA (NORMAL redundancy) is 70% used; the number that matters is
+-- USABLE_GB (358.4) -- the free space remaining AFTER reserving enough to survive
+-- a disk failure. Positive = you can still tolerate a failed disk. +FRA (external
+-- redundancy) is healthy at 28%. No rebalance running and no failed/offline
+-- disks. If USABLE_GB approaches zero, add disks before you lose redundancy.

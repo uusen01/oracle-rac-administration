@@ -1,0 +1,41 @@
+-- ./rac_cluster_status.sh   (fictional / sanitized)
+
+=================== CLUSTER NODES (olsnodes -s -t) ===================
+racnode1        Active  Unpinned
+racnode2        Active  Unpinned
+
+=================== CRS STACK STATUS (per node) =====================
+**************************************************************************
+racnode1:
+CRS-4537: Cluster Ready Services is online
+CRS-4529: Cluster Synchronization Services is online
+CRS-4533: Event Manager is online
+**************************************************************************
+racnode2:
+CRS-4537: Cluster Ready Services is online
+CRS-4529: Cluster Synchronization Services is online
+CRS-4533: Event Manager is online
+**************************************************************************
+
+=================== CLUSTER RESOURCES (crsctl stat res -t) ==========
+Name                Target  State        Server       State details
+--------------------------------------------------------------------
+ora.DATA.dg         ONLINE  ONLINE       racnode1     STABLE
+ora.DATA.dg         ONLINE  ONLINE       racnode2     STABLE
+ora.FRA.dg          ONLINE  ONLINE       racnode1     STABLE
+ora.FRA.dg          ONLINE  ONLINE       racnode2     STABLE
+ora.LISTENER.lsnr   ONLINE  ONLINE       racnode1     STABLE
+ora.LISTENER.lsnr   ONLINE  ONLINE       racnode2     STABLE
+ora.asm             ONLINE  ONLINE       racnode1     Started,STABLE
+ora.asm             ONLINE  ONLINE       racnode2     Started,STABLE
+ora.scan1.vip       ONLINE  ONLINE       racnode1     STABLE
+ora.racnode1.vip    ONLINE  ONLINE       racnode1     STABLE
+ora.racnode2.vip    ONLINE  ONLINE       racnode2     STABLE
+ora.orcl_rac.db     ONLINE  ONLINE       racnode1     Open,HOME=/u01/...
+ora.orcl_rac.db     ONLINE  ONLINE       racnode2     Open,HOME=/u01/...
+ora.orcl_rac.app_service.svc ONLINE ONLINE racnode1   STABLE
+
+-- Read: both nodes Active; CRS/CSS/EVM online on each; and every ora.* resource
+-- ONLINE on its target. Diskgroups +DATA/+FRA mounted on both nodes, both DB
+-- instances Open, SCAN/VIPs up, and APP_SERVICE running. This is exactly the
+-- clean baseline to confirm at the start of every shift and before maintenance.

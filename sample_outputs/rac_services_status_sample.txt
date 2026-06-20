@@ -1,0 +1,25 @@
+-- ./rac_services_status.sh ORCL_RAC   (fictional / sanitized)
+
+=================== SERVICE CONFIG (srvctl config service) ==========
+Service name: APP_SERVICE
+Server pool:
+Preferred instances: ORCL_RAC1
+Available instances: ORCL_RAC2
+Cardinality: SINGLETON
+Failover type: AUTO
+Failover method: BASIC
+TAF policy specification: BASIC
+
+Service name: RPT_SERVICE
+Preferred instances: ORCL_RAC2
+Available instances: ORCL_RAC1
+
+=================== SERVICE STATUS (srvctl status service) ==========
+Service APP_SERVICE is running on instance(s) ORCL_RAC1
+Service RPT_SERVICE is running on instance(s) ORCL_RAC2
+
+-- Read: APP_SERVICE prefers ORCL_RAC1 and can fail over to ORCL_RAC2 (and vice
+-- versa for RPT_SERVICE) -- a clean active/active service layout with automatic
+-- failover. Both services are running on their preferred instances. After any
+-- node event, the key check is that each service is running SOMEWHERE; if not,
+-- relocate it (rac_service_relocation.sh).
